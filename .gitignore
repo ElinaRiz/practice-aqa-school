@@ -12,6 +12,8 @@ target/
 *.iws
 *.iml
 *.ipr
+tanceof.
+te не используется, а применяется git.
 
 ### Eclipse ###
 .apt_generated
