@@ -6,12 +6,12 @@ import food.*;
 
 public class Zoo {
     public static void main(String[] args) {
-        Duck duck = new Duck(2);
-        Cow cow = new Cow(3);
-        Horse horse = new Horse(4);
-        Fish fish = new Fish(3);
-        Kotik kotik = new Kotik(2);
-        Wolf wolf = new Wolf(5);
+        Duck duck = new Duck();
+        Cow cow = new Cow();
+        Horse horse = new Horse();
+        Fish fish = new Fish();
+        Kotik kotik = new Kotik();
+        Wolf wolf = new Wolf();
 
         Grass grass = new Grass();
         Meat meat = new Meat();
@@ -49,6 +49,6 @@ public class Zoo {
     }
 
     public static Swim[] createPond() {
-        return new Swim[]{ new Duck(3), new Fish(2), new Fish(1), new Fish(2) };
+        return new Swim[]{ new Duck(), new Fish(), new Fish(), new Fish() };
     }
 }

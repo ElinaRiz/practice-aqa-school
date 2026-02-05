@@ -1,23 +1,16 @@
 package animals;
 
 public class Duck extends Herbivore implements Run, Swim, Fly, Voice {
-    public Duck(int satiety) {
-        super(satiety);
-    }
-
     public void run() {
-        satiety--;
-        System.out.printf("Утка бегает (cытость=%d)\n", satiety);
+        System.out.println("Утка бегает");
     }
 
     public void swim() {
-        satiety--;
-        System.out.printf("Утка плавает (cытость=%d)\n", satiety);
+        System.out.println("Утка плавает");
     }
 
     public void fly() {
-        satiety--;
-        System.out.printf("Утка летает (cытость=%d)\n", satiety);
+        System.out.println("Утка летает");
     }
 
     public String getVoice() {

@@ -3,10 +3,6 @@ package animals;
 import food.*;
 
 public abstract class Carnivorous extends Animal {
-    public Carnivorous(int satiety) {
-        super(satiety);
-    }
-
     public void eat(Food food) {
         if (food instanceof Meat) {
             satiety += food.getEnergy();
