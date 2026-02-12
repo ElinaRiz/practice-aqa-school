@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class Aviary<T extends Animal> {
     private Size size;
-    private Map<String, T> animals = new HashMap<>();
+    private Map<String, T> aviaryMap = new HashMap<>();
 
     public Aviary(Size size) {
         this.size = size;
@@ -17,14 +17,14 @@ public class Aviary<T extends Animal> {
         if (animal.getSize() != size) {
             throw new WrongSizeException("Размер "+ animal.getName() + " отличается от размера вольера");
         }
-        animals.put(animal.getName(), animal);
+        aviaryMap.put(animal.getName(), animal);
     }
 
     public T getAnimal(String name) {
-        return animals.get(name);
+        return aviaryMap.get(name);
     }
 
     public boolean removeAnimal(String name) {
-        return animals.remove(name) != null;
+        return aviaryMap.remove(name) != null;
     }
 }
