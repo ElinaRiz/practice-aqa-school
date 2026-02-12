@@ -3,11 +3,15 @@ package animals;
 import food.*;
 
 public abstract class Herbivore extends Animal {
-    public void eat(Food food) {
+    public Herbivore(String name) {
+        super(name);
+    }
+
+    public void eat(Food food) throws WrongFoodException {
         if (food instanceof Grass) {
             satiety += food.getEnergy();
             System.out.printf("%s поел %s (cытость=%d)\n", getClass().getSimpleName(), food.getClass().getSimpleName(), satiety);
         } else
-            System.out.printf("%s не ест %s\n", getClass().getSimpleName(), food.getClass().getSimpleName());
+            throw new WrongFoodException(getClass().getSimpleName() + " не ест " + food.getClass().getSimpleName());
     }
 }
