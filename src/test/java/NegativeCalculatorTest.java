@@ -12,8 +12,11 @@ public class NegativeCalculatorTest {
                 {"*", "a", "c"},
                 {"/", "3", "0"},
                 {"%", "4", "3"},
-                {"+", String.valueOf(Integer.MAX_VALUE), "1.5"},
-                {"-", String.valueOf(Integer.MIN_VALUE), "2"}
+                {" ", "2", "1"},
+                {"+", " ", "1"},
+                {"-", "2", " "},
+                {"+", String.valueOf((long) Integer.MAX_VALUE + 10) , "1.5"},
+                {"-", String.valueOf((long) Integer.MIN_VALUE - 10), "2"}
         };
     }
 

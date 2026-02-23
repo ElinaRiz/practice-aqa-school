@@ -14,6 +14,10 @@ public class Calculator {
             throw new CalculatorException("Неверный формат числа");
         }
 
+        if (Double.isNaN(value1) || Double.isInfinite(value1) || Double.isNaN(value2) || Double.isInfinite(value2)) {
+            throw new CalculatorException("Недопустимое число");
+        }
+
         if (value1 > Integer.MAX_VALUE || value1 < Integer.MIN_VALUE || value2 > Integer.MAX_VALUE || value2 < Integer.MIN_VALUE) {
             throw new CalculatorException("Число вне диапазона Integer");
         }

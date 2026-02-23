@@ -13,7 +13,9 @@ public class PositiveCalculatorTest {
                 {"/", "10", "2.0", 5.0},
                 {"-", "1.5", "2.5", -1.0},
                 {"+", String.valueOf(Integer.MAX_VALUE - 10), "10", (double) Integer.MAX_VALUE},
-                {"-", String.valueOf(Integer.MIN_VALUE + 10), "10", (double) Integer.MIN_VALUE}
+                {"-", String.valueOf(Integer.MIN_VALUE + 10), "10", (double) Integer.MIN_VALUE},
+                {"-", String.valueOf(Integer.MAX_VALUE ), "10", (double) Integer.MAX_VALUE - 10},
+                {"+", String.valueOf(Integer.MIN_VALUE ), "10", (double) Integer.MIN_VALUE + 10}
         };
     }
 
