@@ -6,10 +6,28 @@ public class Calculator {
         String operator = params[0];
         double value1;
         double value2;
-        // todo: доработать код, чтобы все негативные тесты проходили успешно
-        value1 = Double.parseDouble(params[1]);
-        value2 = Double.parseDouble(params[2]);
+
+        try {
+            value1 = Double.parseDouble(params[1]);
+            value2 = Double.parseDouble(params[2]);
+        } catch (NumberFormatException e) {
+            throw new CalculatorException("Неверный формат числа");
+        }
+
+        if (Double.isNaN(value1) || Double.isInfinite(value1) || Double.isNaN(value2) || Double.isInfinite(value2)) {
+            throw new CalculatorException("Недопустимое число");
+        }
+
+        if (value1 > Integer.MAX_VALUE || value1 < Integer.MIN_VALUE || value2 > Integer.MAX_VALUE || value2 < Integer.MIN_VALUE) {
+            throw new CalculatorException("Число вне диапазона Integer");
+        }
+
         double result = calculate(operator, value1, value2);
+
+        if (Double.isNaN(result) || Double.isInfinite(result)) {
+            throw new CalculatorException("Недопустимый результат");
+        }
+
         if (result > Integer.MAX_VALUE || result < Integer.MIN_VALUE) {
             throw new CalculatorException("Превышен порог значений");
         }
