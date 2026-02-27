@@ -24,7 +24,7 @@ public class UpdateTicketTest extends BaseTest {
                     .pathParam("id", ticket.getId())
                     .body(newTicket)
                 .when()
-                    .put("/api/tickets/{id}")
+                    .put("api/tickets/{id}")
                 .then()
                     .statusCode(422);
     }

@@ -206,11 +206,13 @@ public class Ticket {
         Ticket ticket = (Ticket) o;
         return Objects.equals(id, ticket.id) &&
                 Objects.equals(title, ticket.title) &&
+                Objects.equals(status, ticket.status) &&
+                Objects.equals(priority, ticket.priority) &&
                 Objects.equals(queue, ticket.queue);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, queue);
+        return Objects.hash(id, title, status, priority, queue);
     }
 }

@@ -24,7 +24,7 @@ public class CreateTicketTest extends BaseTest {
                     .header("Authorization", "Token " + token)
                     .pathParam("id", id)
                 .when()
-                    .get("/api/tickets/{id}")
+                    .get("api/tickets/{id}")
                 .then()
                     .statusCode(200)
                     .extract().body()
