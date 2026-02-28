@@ -36,7 +36,6 @@ public class HelpdeskUITest {
 
     @Step("Создать экземпляр драйвера")
     private void setupDriver() {
-        System.setProperty("webdriver.chrome.driver", "C:\\driver\\ChromeDriver\\chromedriver.exe");
         // Создание экземпляра драйвера
         driver = new ChromeDriver();
         // Устанавливаем размер окна браузера, как максимально возможный
@@ -49,7 +48,7 @@ public class HelpdeskUITest {
 
     @Test
     public void createTicketTest() {
-        driver.get(System.getProperty("base.uri"));
+        driver.get(System.getProperty("site.url"));
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
@@ -57,7 +56,7 @@ public class HelpdeskUITest {
         mainMenu.clickOnNewTicketButton();
 
         ticket = buildNewTicket();
-        CreateTicketPage createTicketPage = new CreateTicketPage(driver);
+        CreateTicketPage createTicketPage = new CreateTicketPage();
         createTicketPage.createTicket(ticket);
 
         ViewPage viewPage = new ViewPage();
@@ -67,7 +66,7 @@ public class HelpdeskUITest {
         mainMenu.clickOnLogInButton();
 
         LoginPage loginPage = new LoginPage();
-        loginPage.login(System.getProperty("username"), System.getProperty("password"));
+        loginPage.login(System.getProperty("user"), System.getProperty("password"));
 
         mainMenu.searchTicket(ticket);
 

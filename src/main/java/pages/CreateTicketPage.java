@@ -33,7 +33,7 @@ public class CreateTicketPage extends HelpdeskBasePage {
     @FindBy(css = "[type='submit']")
     private WebElement submitTicketButton;
 
-    public CreateTicketPage(WebDriver driver) {
+    public CreateTicketPage() {
         PageFactory.initElements(driver, this);
     }
 
