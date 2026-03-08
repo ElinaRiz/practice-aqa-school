@@ -8,6 +8,8 @@ import ru.lanit.at.utils.web.pagecontext.PageManager;
 
 import java.util.List;
 
+import static ru.lanit.at.utils.VariableUtil.replaceVars;
+
 public class WebCheckWebSteps extends AbstractWebSteps {
 
     public WebCheckWebSteps(PageManager pageManager) {
@@ -37,6 +39,7 @@ public class WebCheckWebSteps extends AbstractWebSteps {
      */
     @Когда("на странице присутствует текст {string}")
     public void textAppearOnThePage(String text) {
+        text = replaceVars(text, getStorage());
         WebChecks.textVisibleOnPage(text, null);
         LOGGER.info("на странице '{}' имеется текст '{}'", pageManager.getCurrentPage().name(), text);
     }
